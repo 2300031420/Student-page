@@ -1,0 +1,12 @@
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import "./index.css";
+import Login from "./StudentAttendenceSystem/Login";
+import StudentLayout from "./StudentAttendenceSystem/StudentLayout";
+import Dashboard from "./StudentAttendenceSystem/Dashboard";
+import Student from "./StudentAttendenceSystem/Student";
+import Homework from "./StudentAttendenceSystem/Homework";
+import Profile from "./StudentAttendenceSystem/Profile";
+createRoot(document.getElementById("root")).render(_jsx(StrictMode, { children: _jsx(BrowserRouter, { children: _jsxs(Routes, { children: [_jsx(Route, { path: "/", element: _jsx(Login, {}) }), _jsxs(Route, { path: "/student", element: _jsx(StudentLayout, {}), children: [_jsx(Route, { index: true, element: _jsx(Navigate, { to: "dashboard", replace: true }) }), _jsx(Route, { path: "dashboard", element: _jsx(Dashboard, {}) }), _jsx(Route, { path: "attendance", element: _jsx(Student, {}) }), _jsx(Route, { path: "homework", element: _jsx(Homework, {}) }), _jsx(Route, { path: "profile", element: _jsx(Profile, {}) })] })] }) }) }));

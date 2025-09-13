@@ -213,7 +213,7 @@ const fetchProfile = async () => {
                   <div className="text-center">
                     <button
                       type="button"
-                      onClick={() => { window.location.href = "https://sih-teacher.vercel.app/"; }}
+                      onClick={() => { window.location.href = "https://sih-admin-seven.vercel.app"; }}
                       className="w-full sm:w-full bg-gradient-to-r from-green-600 to-teal-600 hover:from-green-700 hover:to-teal-700 text-white font-semibold py-2.5 sm:py-3 px-4 sm:px-6 rounded-lg sm:rounded-xl transition-all duration-200 text-sm sm:text-base"
                     >
                       Teacher Login
