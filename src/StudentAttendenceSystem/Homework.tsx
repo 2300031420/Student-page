@@ -53,13 +53,10 @@ function HomeworkPage() {
 
         if (!res.ok) throw new Error("Failed to fetch assignments");
         
-        const data = await res.json();
-        
-        if (Array.isArray(data)) {
-          setHomeworks(data);
-        } else {
-          setHomeworks([data]);
-        }
+       const data = await res.json();
+const assignments = Array.isArray(data) ? data : data.data || [];
+setHomeworks(assignments);
+
       } catch (err: any) {
         console.error("Error fetching assignments:", err);
         setError(err.message);

@@ -176,24 +176,29 @@ const Student = () => {
       if (!res.ok) throw new Error("Failed to fetch attendance");
       const data = await res.json();
 
-      setStudentData({
-        schoolId: data.schoolId, 
-        name: data.name,
-        rollNumber: data._id,
-        class: data.class,
-        username: data.username,
-        totalDays: data.totalDays,
-        presentDays: data.presentDays,
-        absentDays: data.absentDays,
-      });
+setStudentData({
+  schoolId: data.schoolId,
+  name: data.name,
+  rollNumber: data.username,       // use username as roll number
+  class: data.records[0]?.student?.class || "", // get from populated student
+  username: data.username,
+  totalDays: data.totalDays,
+  presentDays: data.presentDays,
+  absentDays: data.absentDays,
+});
 
-      setAttendanceRecords(
-        data.records.map((r: any) => ({
-          date: r.date,
-          status: r.status || "Absent",
-          student: r.student || { name: "", rollNumber: "", class: "" },
-        }))
-      );
+setAttendanceRecords(
+  (data.records || []).map((r: any) => ({
+    date: r.date,
+    status: r.status || "Absent",
+    student: {
+      name: r.student?.name || "",
+      rollNumber: r.student?.username || "",
+      class: r.student?.class || "",
+    },
+  }))
+);
+
 
       setLoading(false);
     } catch (error) {

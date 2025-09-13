@@ -17,7 +17,7 @@ const handleLogin = async (e: React.FormEvent<HTMLFormElement> | React.MouseEven
   setError("");
 
   try {
-    const response = await fetch(`${API_BASE_URL}api/auth/login`, {
+    const response = await fetch(`${API_BASE_URL}/api/auth/login`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -57,7 +57,7 @@ const fetchProfile = async () => {
   const token = localStorage.getItem("token");
   if (!token) return;
 
-  const response = await fetch(`${API_BASE_URL}api/portal/me`, {
+  const response = await fetch(`${API_BASE_URL}/api/portal/me`, {
     method: "GET",
     headers: {
       Authorization: `Bearer ${token}`,
